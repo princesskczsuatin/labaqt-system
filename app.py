@@ -598,9 +598,8 @@ def send_real_email(
             f"Thank you for choosing LabaQT!"
         )
         msg.attach(MIMEText(body, "plain"))
-        with smtplib.SMTP("smtp.gmail.com", 587, timeout=15) as server:
-            server.starttls()
-            server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
+           server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
             server.send_message(msg)
         print(f"[EMAIL SENT] To: {customer_email}")
         return True
