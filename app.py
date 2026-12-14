@@ -16,6 +16,7 @@ SMTP_EMAIL = os.environ.get("SMTP_EMAIL", "princesskczsuatin@gmail.com")
 SMTP_APP_PASSWORD = os.environ.get("SMTP_APP_PASSWORD", "")
 TEXTBEE_API_KEY = os.environ.get("TEXTBEE_API_KEY", "")
 TEXTBEE_DEVICE_ID = os.environ.get("TEXTBEE_DEVICE_ID", "6b02c98f96bbd64a70ca8620")
+BREVO_API_KEY = os.environ.get("BREVO_API_KEY", "")
 
 SERVICE_PRICES = {
     "Wash Only": 80.0,
@@ -598,15 +599,31 @@ def send_real_email(
             f"Thank you for choosing LabaQT!"
         )
         msg.attach(MIMEText(body, "plain"))
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
-           server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-           server.send_message(msg)
-        print(f"[EMAIL SENT] To: {customer_email}")
-        return True
+        headers = {
+            "accept": "application/json",
+            "api-key": BREVO_API_KEY,
+            "content-type": "application/json",
+        }
+        payload = {
+            "sender": {"name": "LabaQT", "email": SMTP_EMAIL},
+            "to": [{"email": customer_email.strip(), "name": customer_name}],
+            "subject": f"LabaQT Update: Order #{order_id} is now {status}",
+            "textContent": body,
+        }
+        resp = requests.post(
+            "https://api.brevo.com/v3/smtp/email",
+            json=payload,
+            headers=headers,
+            timeout=15,
+        )
+        if resp.status_code in (200, 201, 202):
+            print(f"[EMAIL SENT] To: {customer_email}")
+            return True
+        print(f"Email API Error ({customer_email}): {resp.status_code} {resp.text}")
+        return False
     except Exception as e:
         print(f"Email Error ({customer_email}): {e}")
         return False
-
 
 def send_real_sms(
     phone_number, customer_name, order_id, service_type, load_type,
