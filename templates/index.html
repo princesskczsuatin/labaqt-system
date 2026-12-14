@@ -1,0 +1,2612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LabaQT - Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+body {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  background: url("{{ url_for('static', filename='Windows XP Bliss SpongeBob Wallpaper.jpg') }}") center center / cover no-repeat fixed;
+}
+.container {
+  position: relative;
+  max-width: 1320px;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 26px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 12px 32px rgba(2, 132, 199, 0.22);
+}
+.top-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: 48px;
+  margin-bottom: 10px;
+}
+.header-left, .header-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.staff-pill-btn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+  background: rgba(255, 255, 255, 0.88);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.65);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.staff-pill-btn:hover {
+  background: #e0f2fe;
+  border-color: #0284c7;
+}
+.staff-info-btn {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0369a1;
+  background: rgba(224, 242, 254, 0.92);
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #0284c7;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.staff-info-btn:hover {
+  background: #0284c7;
+  color: #ffffff;
+}
+.logout-btn {
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #dc3545;
+  text-decoration: none;
+  padding: 6px 13px;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.logout-btn:hover {
+  background: #b91c1c;
+}
+h1 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  color: #0369a1;
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+  text-align: center;
+  margin: 0 0 4px 0;
+}
+.subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.4px;
+  text-align: center;
+  color: #1e293b;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+  margin-bottom: 14px;
+}
+.pricelist-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.price-card {
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.6);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: #0f172a;
+}
+.price-card strong {
+  display: block;
+  color: #0369a1;
+  font-size: 12px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+h3 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #0f172a;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.85);
+}
+.top-left-bin {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  z-index: 50;
+}
+.bin-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: rgba(255, 245, 245, 0.9);
+  border: 1px solid #dc3545;
+  color: #dc3545;
+  text-decoration: none;
+  font-size: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.bin-link:hover {
+  background-color: #dc3545;
+  color: white;
+}
+.bin-tooltip {
+  visibility: hidden;
+  opacity: 0;
+  position: absolute;
+  left: 46px;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #222;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.top-left-bin:hover .bin-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+.voice-card {
+  background: rgba(224, 242, 254, 0.68);
+  backdrop-filter: blur(4px);
+  border: 2px dashed rgba(2, 132, 199, 0.85);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  margin-bottom: 26px;
+}
+.mic-badge {
+  display: inline-block;
+  background: #dc3545;
+  color: white;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  border-radius: 25px;
+  animation: pulse 1.6s infinite;
+}
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+#transcriptText {
+  width: 90%;
+  margin-top: 12px;
+  padding: 10px;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+#guidedOrderPanel {
+  display: none;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #0284c7;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 25px rgba(2, 132, 199, 0.22);
+}
+.guided-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.field-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.field-box.active-step {
+  border-color: #0284c7;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.25);
+}
+.field-hint {
+  font-size: 11px;
+  color: #0369a1;
+  font-weight: 700;
+  margin-top: 4px;
+}
+.field-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #475569;
+  margin-bottom: 5px;
+}
+.field-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0f172a;
+  min-height: 22px;
+  word-break: break-word;
+}
+.guided-input {
+  width: 100%;
+  padding: 7px 9px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+  background: #ffffff;
+  border: 1px solid #94a3b8;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.guided-input:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.2);
+}
+.total-highlight {
+  color: #15803d;
+  font-size: 18px;
+}
+.guided-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-confirm {
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-readback {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-cancel {
+  background: #64748b;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.78);
+}
+th, td {
+  padding: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  text-align: left;
+}
+th {
+  background-color: rgba(2, 132, 199, 0.92);
+  color: white;
+}
+tr:nth-child(even) {
+  background-color: rgba(248, 250, 252, 0.72);
+}
+.date-section-title {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  margin-top: 26px;
+  color: #0369a1;
+  text-shadow: 0 1px 6px rgba(255, 255, 255, 0.9);
+  border-bottom: 2px solid rgba(2, 132, 199, 0.75);
+  padding-bottom: 5px;
+  font-size: 17px;
+}
+.action-form {
+  display: inline-block;
+  margin: 0;
+}
+.action-btn {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  color: white;
+}
+.edit-btn {
+  background-color: #facc15;
+  color: #1e293b;
+}
+.delete-btn {
+  background-color: #dc3545;
+}
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+.modal-content {
+  background-color: rgba(255, 255, 255, 0.96);
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 460px;
+  max-width: 92%;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.modal-content-wide {
+  width: 640px;
+  max-width: 94%;
+}
+.close {
+  float: right;
+  font-size: 24px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #64748b;
+}
+.close:hover {
+  color: black;
+}
+.modal-input {
+  width: 100%;
+  padding: 8px;
+  margin: 6px 0 12px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+.staff-card-item {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #0f172a;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top-header-bar">
+    <div class="header-left">
+      <button type="button" class="staff-pill-btn" onclick="openProfileModal()" title="Click to view or edit info">
+        {{ staff_name }}_{{ staff_role }}
+      </button>
+    </div>
+    <div class="header-right">
+      {% if is_owner %}
+      <button type="button" class="staff-info-btn" onclick="openStaffListModal()">Staff Info</button>
+      <form method="GET" action="/" style="margin: 0; display: inline-flex; align-items: center; gap: 6px;">
+        <label for="staffFilter" style="font-size: 12px; font-weight: 700; color: #0f172a;">View Staff:</label>
+        <select id="staffFilter" name="staff_id" onchange="this.form.submit()" style="font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; border: 1px solid #94a3b8; background: rgba(255,255,255,0.92);">
+          <option value="">All Staff (Every Transaction)</option>
+          {% for st in staff_list %}
+          <option value="{{ st['user_id'] }}" {% if selected_staff_id == st['user_id']|string %}selected{% endif %}>
+            {{ st['full_name'] }}_{{ st['role'] }}
+          </option>
+          {% endfor %}
+        </select>
+      </form>
+      {% endif %}
+      <a href="/logout" class="logout-btn">Logout</a>
+    </div>
+  </div>
+
+  <div class="top-left-bin">
+    <a href="/deleted-transactions" class="bin-link" aria-label="Deleted transactions">&#128465;</a>
+    <span class="bin-tooltip">Deleted transactions</span>
+  </div>
+
+  <h1>LabaQT (Quick Tracker) Dashboard</h1>
+  <div class="subtitle">Voice-Automated Laundry Management System</div>
+
+  <div class="pricelist-strip">
+    <div class="price-card">
+      <strong>Services (Per Load)</strong>
+      Wash Only: P80 | Wash &amp; Dry: P155 | Full Package: P180 | Pick-up/Delivery: P200
+    </div>
+    <div class="price-card">
+      <strong>Add-Ons</strong>
+      Soap: P10 | Fabcon: P10 | Bleach: P7 | Color Safe: P10 | Plastic: P3 | Extra Dry: P10
+    </div>
+  </div>
+
+  <div class="voice-card">
+    <div id="micBadge" class="mic-badge">Hands-Free Mic Active</div>
+    <p id="statusMsg" style="color: #0f172a; font-weight: 600; font-size: 14px; margin-top: 10px;">
+      Listening hands-free. Say LabaQT new order to start.
+    </p>
+    <input type="text" id="transcriptText" placeholder="Live speech transcript will appear here..." readonly>
+  </div>
+
+  <div id="guidedOrderPanel">
+    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+      <h3 style="margin: 0; color: #0369a1;">Guided Voice &amp; Manual Order Form</h3>
+      <span style="font-size: 12px; color: #475569; font-weight: 600;">Fill by voice or type manually</span>
+    </div>
+    <p id="guidedPromptText" style="margin: 6px 0 0 0; font-size: 14px; color: #0f172a; font-weight: 600;"></p>
+    <div class="guided-grid">
+      <div class="field-box">
+        <div class="field-label">Order Number</div>
+        <div class="field-value" id="gOrderId">#{{ next_order_id }}</div>
+      </div>
+      <div class="field-box">
+        <div class="field-label">Time</div>
+        <div class="field-value" id="gTime">--:--:--</div>
+      </div>
+      <div class="field-box" id="box-name">
+        <label class="field-label" for="gNameInput">Customer Name</label>
+        <input type="text" id="gNameInput" class="guided-input" placeholder="e.g. Juan Dela Cruz (or spell J-U-A-N)" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-phone">
+        <label class="field-label" for="gPhoneInput">Phone</label>
+        <input type="text" id="gPhoneInput" class="guided-input" placeholder="e.g. 09171234567" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-email">
+        <label class="field-label" for="gEmailInput">Email</label>
+        <input type="email" id="gEmailInput" class="guided-input" placeholder="e.g. customer@gmail.com (or spell)" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-fulfillment">
+        <label class="field-label" for="gFulfillmentInput">Service Mode</label>
+        <select id="gFulfillmentInput" class="guided-input" onchange="handleFulfillmentChange()">
+          <option value="Walk-in">Walk-in</option>
+          <option value="Delivery">Delivery</option>
+          <option value="Pick-up and Delivery">Pick-up and Delivery</option>
+        </select>
+      </div>
+      <div class="field-box" id="box-address" style="display: none;">
+        <label class="field-label" for="gAddressInput">Delivery Address</label>
+        <input type="text" id="gAddressInput" class="guided-input" placeholder="e.g. Blk 4 Lot 12, Imus, Cavite (or spell)" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-load_type">
+        <label class="field-label" for="gLoadTypeInput">Load Type</label>
+        <select id="gLoadTypeInput" class="guided-input" onchange="handleLoadTypeChange()">
+          <option value="Regular">Regular Clothes (Max 7kg)</option>
+          <option value="Heavy Clothes / Linens">Heavy Clothes / Linens (5-6kg)</option>
+          <option value="Comforter">Comforter (1 pc)</option>
+        </select>
+        <div class="field-hint" id="gLoadLimitHint">Limit: 7 kg per load</div>
+      </div>
+      <div class="field-box" id="box-load">
+        <label class="field-label" for="gLoadInput">Weight / Qty</label>
+        <input type="number" step="0.1" min="0" id="gLoadInput" class="guided-input" placeholder="e.g. 6" oninput="syncFromInputs()">
+        <div class="field-hint" id="gLoadSummaryText">0kilo (1 load)</div>
+      </div>
+      <div class="field-box" id="box-service">
+        <label class="field-label" for="gServiceInput">Service</label>
+        <select id="gServiceInput" class="guided-input" onchange="syncFromInputs()">
+          <option value="">-- Select Service --</option>
+          <option value="Wash Only">Wash Only (P80/load)</option>
+          <option value="Wash and Dry">Wash and Dry (P155/load)</option>
+          <option value="Full Package">Full Package (P180/load)</option>
+        </select>
+      </div>
+      <div class="field-box" id="box-soap">
+        <label class="field-label" for="gSoapQtyInput">Soap Qty (P{{ "%.0f"|format(addon_prices['soap']) }} each)</label>
+        <input type="number" min="0" step="1" id="gSoapQtyInput" class="guided-input" value="0" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-fabcon">
+        <label class="field-label" for="gFabconQtyInput">Fabcon Qty (P{{ "%.0f"|format(addon_prices['fabcon']) }} each)</label>
+        <input type="number" min="0" step="1" id="gFabconQtyInput" class="guided-input" value="0" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-bleach">
+        <label class="field-label" for="gBleachQtyInput">Bleach Qty (P{{ "%.0f"|format(addon_prices['bleach']) }} each)</label>
+        <input type="number" min="0" step="1" id="gBleachQtyInput" class="guided-input" value="0" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-color_safe">
+        <label class="field-label" for="gColorSafeQtyInput">Color Safe Qty (P{{ "%.0f"|format(addon_prices['color_safe']) }} each)</label>
+        <input type="number" min="0" step="1" id="gColorSafeQtyInput" class="guided-input" value="0" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-plastic">
+        <label class="field-label" for="gPlasticQtyInput">Plastic Qty (P{{ "%.0f"|format(addon_prices['plastic']) }} each)</label>
+        <input type="number" min="0" step="1" id="gPlasticQtyInput" class="guided-input" value="0" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box" id="box-extra_dry">
+        <label class="field-label" for="gExtraDryQtyInput">Extra Dry Qty (P{{ "%.0f"|format(addon_prices['extra_dry']) }} each)</label>
+        <input type="number" min="0" step="1" id="gExtraDryQtyInput" class="guided-input" value="0" oninput="syncFromInputs()">
+      </div>
+      <div class="field-box">
+        <div class="field-label">Total</div>
+        <div class="field-value total-highlight" id="gTotal">P0.00</div>
+      </div>
+    </div>
+    <div class="guided-actions">
+      <button type="button" class="btn-confirm" onclick="submitGuidedOrder()">Confirm &amp; Save Order</button>
+      <button type="button" class="btn-readback" onclick="readFullSummary()">Read Full Summary</button>
+      <button type="button" class="btn-cancel" onclick="cancelGuidedOrder()">Cancel / Back to Dashboard</button>
+    </div>
+  </div>
+
+  <h3>{% if is_owner %}All Staff Transactions &amp; History{% else %}My Transactions &amp; History{% endif %}</h3>
+  {% if orders %}
+    {% set grouped_orders = {} %}
+    {% for order in orders %}
+      {% set order_date = order['created_at'].split(' ')[0] %}
+      {% if order_date not in grouped_orders %}
+        {% set _ = grouped_orders.update({order_date: []}) %}
+      {% endif %}
+      {% set _ = grouped_orders[order_date].append(order) %}
+    {% endfor %}
+
+    {% for date, date_orders in grouped_orders.items() %}
+      <div class="date-section-title">Date: {{ date }}</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Order #</th>
+              <th>Time</th>
+              {% if is_owner %}
+              <th>Staff</th>
+              {% endif %}
+              <th>Customer</th>
+              <th>Phone</th>
+              <th>Email</th>
+              <th>Service Mode</th>
+              <th>Address</th>
+              <th>Load Type</th>
+              <th>Load</th>
+              <th>Service</th>
+              <th>Soap</th>
+              <th>Fabcon</th>
+              <th>Bleach</th>
+              <th>Color Safe</th>
+              <th>Plastic</th>
+              <th>Extra Dry</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in date_orders %}
+            {% set allowed_statuses = service_status_map.get(order['service_type'], ['Received', 'Washing', 'Drying', 'Folding', 'Ready']) %}
+            {% set s_qty = order['soap_qty'] or 0 %}
+            {% set f_qty = order['fabcon_qty'] or 0 %}
+            {% set b_qty = order['bleach_qty'] or 0 %}
+            {% set cs_qty = order['color_safe_qty'] or 0 %}
+            {% set p_qty = order['plastic_qty'] or 0 %}
+            {% set ed_qty = order['extra_dry_qty'] or 0 %}
+            {% set f_mode = order['fulfillment_mode'] or 'Walk-in' %}
+            {% set d_addr = order['delivery_address'] or '' %}
+            {% set l_type = order['load_type'] or 'Regular' %}
+            {% set has_addr_mode = f_mode in ['Delivery', 'Pick-up and Delivery'] %}
+            <tr>
+              <td>#{{ order['order_id'] }}</td>
+              <td style="font-size: 11px; color: #555;">{{ order['created_at'].split(' ')[1] }}</td>
+              {% if is_owner %}
+              <td style="font-size: 12px; font-weight: 600;">{{ order['staff_full_name'] }}_{{ order['staff_role'] }}</td>
+              {% endif %}
+              <td>{{ order['full_name'] }}</td>
+              <td>{{ order['phone_number'] }}</td>
+              <td>{{ order['email'] }}</td>
+              <td>{{ f_mode }}</td>
+              <td>{{ d_addr if has_addr_mode and d_addr else 'N/A' }}</td>
+              <td>{{ l_type }}</td>
+              <td>{{ order['load_display'] }}</td>
+              <td>{{ order['service_type'] }}</td>
+              <td>{{ s_qty if s_qty > 0 else 'None' }}</td>
+              <td>{{ f_qty if f_qty > 0 else 'None' }}</td>
+              <td>{{ b_qty if b_qty > 0 else 'None' }}</td>
+              <td>{{ cs_qty if cs_qty > 0 else 'None' }}</td>
+              <td>{{ p_qty if p_qty > 0 else 'None' }}</td>
+              <td>{{ ed_qty if ed_qty > 0 else 'None' }}</td>
+              <td>P{{ "%.2f"|format(order['total_price']) }}</td>
+              <td>
+                <form action="/update-status/{{ order['order_id'] }}" method="POST" class="action-form">
+                  <select name="status" onchange="this.form.submit()" style="padding: 4px; border-radius: 4px; background: rgba(255,255,255,0.9);">
+                    {% for st in allowed_statuses %}
+                    <option value="{{ st }}" {% if order['status'] == st %}selected{% endif %}>{{ st }}</option>
+                    {% endfor %}
+                  </select>
+                </form>
+              </td>
+              <td>
+                <button type="button" class="action-btn edit-btn" onclick="openEditModal('{{ order['order_id'] }}', '{{ order['full_name']|e }}', '{{ order['phone_number']|e }}', '{{ order['email']|e }}', '{{ f_mode|e }}', '{{ d_addr|e }}', '{{ l_type|e }}', '{{ order['load_weight'] }}', '{{ s_qty }}', '{{ f_qty }}', '{{ b_qty }}', '{{ cs_qty }}', '{{ p_qty }}', '{{ ed_qty }}')">Edit</button>
+                <form action="/delete-order/{{ order['order_id'] }}" method="POST" class="action-form" onsubmit="return confirm('Are you sure you want to delete this order?');">
+                  <button type="submit" class="action-btn delete-btn">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endfor %}
+  {% else %}
+    <table>
+      <tbody>
+        <tr>
+          <td colspan="{{ 20 if is_owner else 19 }}" style="text-align: center;">No transactions yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  {% endif %}
+</div>
+
+<div id="profileModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeProfileModal()">&times;</span>
+    <h3>Account Information</h3>
+    <form action="/update-profile" method="POST">
+      <label>Complete Name:</label>
+      <input type="text" name="full_name" class="modal-input" value="{{ staff_name }}" required>
+      <label>Number:</label>
+      <input type="text" name="phone_number" class="modal-input" value="{{ staff_phone }}" placeholder="e.g. 09171234567">
+      <label>Address:</label>
+      <input type="text" name="address" class="modal-input" value="{{ staff_address }}" placeholder="e.g. Dasmariñas, Cavite">
+      <button type="submit" style="background: #0284c7; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: 600;">Save Information</button>
+    </form>
+  </div>
+</div>
+
+{% if is_owner %}
+<div id="staffListModal" class="modal">
+  <div class="modal-content modal-content-wide">
+    <span class="close" onclick="closeStaffListModal()">&times;</span>
+    <h3>Staff Information</h3>
+    {% if staff_list %}
+      {% for st in staff_list %}
+      <div class="staff-card-item">
+        <div><strong>Complete Name:</strong> {{ st['full_name'] }}_{{ st['role'] }}</div>
+        <div><strong>Number:</strong> {{ st['phone_number'] or 'Not set' }}</div>
+        <div><strong>Address:</strong> {{ st['address'] or 'Not set' }}</div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>No staff accounts found.</p>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+
+<div id="editModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeEditModal()">&times;</span>
+    <h3>Edit Order Details</h3>
+    <form id="editForm" method="POST">
+      <label>Customer Name:</label>
+      <input type="text" id="editName" name="full_name" class="modal-input" required>
+      <label>Phone Number:</label>
+      <input type="text" id="editPhone" name="phone_number" class="modal-input">
+      <label>Email Address:</label>
+      <input type="email" id="editEmail" name="email" class="modal-input">
+      <label>Service Mode:</label>
+      <select id="editFulfillment" name="fulfillment_mode" class="modal-input" onchange="toggleEditAddressField()">
+        <option value="Walk-in">Walk-in</option>
+        <option value="Delivery">Delivery</option>
+        <option value="Pick-up and Delivery">Pick-up and Delivery</option>
+      </select>
+      <div id="editAddressWrap" style="display: none;">
+        <label>Delivery Address:</label>
+        <input type="text" id="editAddress" name="delivery_address" class="modal-input" placeholder="Enter delivery address">
+      </div>
+      <label>Load Type:</label>
+      <select id="editLoadType" name="load_type" class="modal-input" onchange="updateEditLoadHint()">
+        <option value="Regular">Regular Clothes (Max 7kg)</option>
+        <option value="Heavy Clothes / Linens">Heavy Clothes / Linens (5-6kg)</option>
+        <option value="Comforter">Comforter (1 pc)</option>
+      </select>
+      <div class="field-hint" id="editLoadHint" style="margin-top: -8px; margin-bottom: 10px;"></div>
+      <label>Weight / Qty:</label>
+      <input type="number" step="0.1" min="0.1" id="editWeight" name="load_weight" class="modal-input" oninput="updateEditLoadHint()" required>
+      <label>Soap Qty (P{{ "%.0f"|format(addon_prices['soap']) }} each):</label>
+      <input type="number" min="0" step="1" id="editSoapQty" name="soap_qty" class="modal-input" value="0">
+      <label>Fabcon Qty (P{{ "%.0f"|format(addon_prices['fabcon']) }} each):</label>
+      <input type="number" min="0" step="1" id="editFabconQty" name="fabcon_qty" class="modal-input" value="0">
+      <label>Bleach Qty (P{{ "%.0f"|format(addon_prices['bleach']) }} each):</label>
+      <input type="number" min="0" step="1" id="editBleachQty" name="bleach_qty" class="modal-input" value="0">
+      <label>Color Safe Qty (P{{ "%.0f"|format(addon_prices['color_safe']) }} each):</label>
+      <input type="number" min="0" step="1" id="editColorSafeQty" name="color_safe_qty" class="modal-input" value="0">
+      <label>Plastic Qty (P{{ "%.0f"|format(addon_prices['plastic']) }} each):</label>
+      <input type="number" min="0" step="1" id="editPlasticQty" name="plastic_qty" class="modal-input" value="0">
+      <label>Extra Dry Qty (P{{ "%.0f"|format(addon_prices['extra_dry']) }} each):</label>
+      <input type="number" min="0" step="1" id="editExtraDryQty" name="extra_dry_qty" class="modal-input" value="0">
+      <button type="submit" style="background: #0284c7; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; width: 100%; font-weight: 600;">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<script>
+const SERVICE_PRICES = {
+  "Wash Only": {{ service_prices['Wash Only'] }},
+  "Wash and Dry": {{ service_prices['Wash and Dry'] }},
+  "Full Package": {{ service_prices['Full Package'] }},
+  "Pick-up/Delivery": {{ service_prices['Pick-up/Delivery'] }}
+};
+const ADDON_PRICES = {
+  soap: {{ addon_prices['soap'] }},
+  fabcon: {{ addon_prices['fabcon'] }},
+  bleach: {{ addon_prices['bleach'] }},
+  color_safe: {{ addon_prices['color_safe'] }},
+  plastic: {{ addon_prices['plastic'] }},
+  extra_dry: {{ addon_prices['extra_dry'] }}
+};
+const LOAD_CONFIGS = {
+  "Regular": { max: 7, unit: "kg", hint: "Max 7 kg per load", defaultVal: 5 },
+  "Heavy Clothes / Linens": { max: 6, unit: "kg", hint: "5-6 kg (Max 6 kg per load)", defaultVal: 5 },
+  "Comforter": { max: 1, unit: "pc", hint: "1 pc per load", defaultVal: 1 }
+};
+const STEP_LABELS = {
+  "IDLE": "Idle",
+  "NAME": "Customer Name",
+  "PHONE": "Phone Number",
+  "EMAIL": "Email Address",
+  "FULFILLMENT": "Service Mode",
+  "ADDRESS": "Delivery Address",
+  "LOAD_TYPE": "Load Type",
+  "LOAD": "Load Weight or Quantity",
+  "SERVICE": "Service",
+  "SOAP": "Soap Quantity",
+  "FABCON": "Fabcon Quantity",
+  "BLEACH": "Bleach Quantity",
+  "COLOR_SAFE": "Color Safe Quantity",
+  "PLASTIC": "Plastic Quantity",
+  "EXTRA_DRY": "Extra Dry Quantity",
+  "VERIFY_EDIT": "Edit Confirmation",
+  "ASK_MORE_EDITS": "More Edits Check",
+  "CONFIRM": "Order Confirmation"
+};
+const LETTER_WORDS = {
+  "ay": "a", "eh": "a", "bee": "b", "be": "b", "cee": "c", "sea": "c", "see": "c",
+  "dee": "d", "ee": "e", "ef": "f", "eff": "f", "gee": "g", "jee": "g",
+  "aitch": "h", "ache": "h", "eye": "i", "jay": "j", "kay": "k",
+  "el": "l", "ell": "l", "em": "m", "en": "n", "oh": "o", "pea": "p", "pee": "p",
+  "cue": "q", "queue": "q", "are": "r", "ar": "r", "ess": "s",
+  "tee": "t", "tea": "t", "you": "u",
+  "vee": "v", "double you": "w", "doubleu": "w",
+  "ex": "x", "why": "y", "zee": "z", "zed": "z"
+};
+
+const transcriptText = document.getElementById('transcriptText');
+const statusMsg = document.getElementById('statusMsg');
+const micBadge = document.getElementById('micBadge');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+let recognition = null;
+let isSpeaking = false;
+let shouldListen = true;
+let isSubmittingOrder = false;
+let recognitionRunning = false;
+let guidedStep = 'IDLE';
+let editingSingleField = false;
+let lastEditedStep = "";
+let lastEditedPrompt = "";
+let pendingEditLabel = "";
+let pendingEditValue = "";
+let stepBuffer = "";
+let stepSilenceTimer = null;
+let lastProcessedKey = "";
+let draftOrder = {
+  orderId: {{ next_order_id }},
+  time: "",
+  fullName: "",
+  phone: "",
+  email: "",
+  fulfillmentMode: 'Walk-in',
+  deliveryAddress: "",
+  loadType: 'Regular',
+  loadWeight: null,
+  loadCount: 1,
+  serviceType: "",
+  soapQty: 0,
+  fabconQty: 0,
+  bleachQty: 0,
+  colorSafeQty: 0,
+  plasticQty: 0,
+  extraDryQty: 0,
+  totalPrice: 0
+};
+
+const ONES_MAP = {
+  'zero': 0, 'oh': 0, 'zilch': 0, 'nada': 0, 'none': 0,
+  'one': 1, 'a': 1, 'an': 1,
+  'two': 2, 'three': 3, 'four': 4, 'five': 5,
+  'six': 6, 'seven': 7, 'eight': 8, 'nine': 9
+};
+const TEENS_MAP = {
+  'ten': 10, 'eleven': 11, 'twelve': 12, 'thirteen': 13, 'fourteen': 14,
+  'fifteen': 15, 'sixteen': 16, 'seventeen': 17, 'eighteen': 18, 'nineteen': 19
+};
+const TENS_MAP = {
+  'twenty': 20, 'thirty': 30, 'forty': 40, 'fourty': 40,
+  'fifty': 50, 'sixty': 60, 'seventy': 70, 'eighty': 80, 'ninety': 90
+};
+
+function normalizeFulfillmentKey(raw) {
+  const s = (raw || "").trim().toLowerCase();
+  if (s.includes('pick') && s.includes('delivery')) return 'Pick-up and Delivery';
+  if (s === 'delivery' || s.includes('deliver')) return 'Delivery';
+  return 'Walk-in';
+}
+
+function requiresDeliveryAddr(mode) {
+  const m = normalizeFulfillmentKey(mode);
+  return m === 'Delivery' || m === 'Pick-up and Delivery';
+}
+
+function formatStepLabel(stepKey) {
+  return STEP_LABELS[stepKey] || stepKey.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function parseCompoundNumberUpTo1000(phrase) {
+  let s = phrase.toLowerCase()
+    .replace(/[-]+/g, ' ')
+    .replace(/\b(and)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!s) return null;
+  if (/^\d+(\.\d+)?$/.test(s)) {
+    const v = parseFloat(s);
+    return v <= 1000 ? v : 1000;
+  }
+  if (/\b(half)\b/.test(s) && !/\d/.test(s)) {
+    return 0.5;
+  }
+  let total = 0;
+  let current = 0;
+  let matchedAny = false;
+  const tokens = s.split(' ');
+  for (let i = 0; i < tokens.length; i++) {
+    const tok = tokens[i];
+    if (/^\d+(\.\d+)?$/.test(tok)) {
+      current += parseFloat(tok);
+      matchedAny = true;
+    } else if (ONES_MAP[tok] !== undefined) {
+      current += ONES_MAP[tok];
+      matchedAny = true;
+    } else if (TEENS_MAP[tok] !== undefined) {
+      current += TEENS_MAP[tok];
+      matchedAny = true;
+    } else if (TENS_MAP[tok] !== undefined) {
+      current += TENS_MAP[tok];
+      matchedAny = true;
+    } else if (tok === 'hundred') {
+      current = (current === 0 ? 1 : current) * 100;
+      matchedAny = true;
+    } else if (tok === 'thousand') {
+      total += (current === 0 ? 1 : current) * 1000;
+      current = 0;
+      matchedAny = true;
+    }
+  }
+  if (!matchedAny) return null;
+  const result = total + current;
+  return result > 1000 ? 1000 : result;
+}
+
+function normalizeNumbers(text) {
+  let out = text.toLowerCase();
+  const numPhraseRegex = /(?:\b(?:zero|oh|zilch|nada|none|one|a|an|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fourty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|half|and|\d+(?:\.\d+)?)\b[\s-]*)+/gi;
+  out = out.replace(numPhraseRegex, (match) => {
+    const val = parseCompoundNumberUpTo1000(match);
+    if (val === null || isNaN(val)) return match;
+    return ' ' + String(val) + ' ';
+  });
+  return out.replace(/\s+/g, ' ').trim();
+}
+
+function sanitizeQty(val) {
+  const n = parseInt(val, 10);
+  if (isNaN(n) || n <= 0) return 0;
+  return n > 1000 ? 1000 : n;
+}
+
+function formatNowTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+function normalizeServiceKey(raw, mode) {
+  const s = (raw || "").trim();
+  const canonMode = normalizeFulfillmentKey(mode || draftOrder.fulfillmentMode || 'Walk-in');
+  if (requiresDeliveryAddr(canonMode)) {
+    return 'Pick-up/Delivery';
+  }
+  let mapped = 'Full Package';
+  if (SERVICE_PRICES[s] !== undefined) {
+    mapped = s;
+  } else {
+    const low = s.toLowerCase();
+    if (low.includes('pick') && low.includes('delivery')) mapped = 'Pick-up/Delivery';
+    else if (low.includes('full') || (low.includes('wash') && low.includes('dry') && low.includes('fold'))) mapped = 'Full Package';
+    else if (low.includes('wash') && low.includes('dry')) mapped = 'Wash and Dry';
+    else if (low.includes('wash')) mapped = 'Wash Only';
+  }
+  if (canonMode === 'Walk-in' && mapped === 'Pick-up/Delivery') {
+    return 'Full Package';
+  }
+  return mapped;
+}
+
+function syncServiceSelectOptions(mode, currentService) {
+  const canonMode = normalizeFulfillmentKey(mode || 'Walk-in');
+  const serviceSelect = document.getElementById('gServiceInput');
+  if (!serviceSelect) return;
+  const isDeliveryMode = requiresDeliveryAddr(canonMode);
+  serviceSelect.innerHTML = '';
+
+  const placeholderOpt = document.createElement('option');
+  placeholderOpt.value = '';
+  placeholderOpt.textContent = '-- Select Service --';
+  serviceSelect.appendChild(placeholderOpt);
+
+  const optionsList = isDeliveryMode
+    ? [
+        { value: 'Pick-up/Delivery', label: `Pick-up/Delivery (P${Number(SERVICE_PRICES['Pick-up/Delivery']).toFixed(0)}/load)` },
+        { value: 'Wash Only', label: `Wash Only (P${Number(SERVICE_PRICES['Wash Only']).toFixed(0)}/load)` },
+        { value: 'Wash and Dry', label: `Wash and Dry (P${Number(SERVICE_PRICES['Wash and Dry']).toFixed(0)}/load)` },
+        { value: 'Full Package', label: `Full Package (P${Number(SERVICE_PRICES['Full Package']).toFixed(0)}/load)` },
+      ]
+    : [
+        { value: 'Wash Only', label: `Wash Only (P${Number(SERVICE_PRICES['Wash Only']).toFixed(0)}/load)` },
+        { value: 'Wash and Dry', label: `Wash and Dry (P${Number(SERVICE_PRICES['Wash and Dry']).toFixed(0)}/load)` },
+        { value: 'Full Package', label: `Full Package (P${Number(SERVICE_PRICES['Full Package']).toFixed(0)}/load)` },
+      ];
+
+  optionsList.forEach(item => {
+    const opt = document.createElement('option');
+    opt.value = item.value;
+    opt.textContent = item.label;
+    serviceSelect.appendChild(opt);
+  });
+
+  const normalizedSrv = isDeliveryMode
+    ? 'Pick-up/Delivery'
+    : normalizeServiceKey(currentService || '', canonMode);
+  const validValues = optionsList.map(o => o.value);
+  serviceSelect.value = validValues.includes(normalizedSrv) ? normalizedSrv : '';
+}
+
+function normalizeLoadTypeKey(raw) {
+  const s = (raw || "").trim();
+  if (LOAD_CONFIGS[s]) return s;
+  const low = s.toLowerCase();
+  if (low.includes('comforter') || low.includes('bedding') || low.includes('blanket')) return 'Comforter';
+  if (low.includes('heavy') || low.includes('linen') || low.includes('towel') || low.includes('bedsheet')) return 'Heavy Clothes / Linens';
+  return 'Regular';
+}
+
+function computeLoadCount(loadType, weight) {
+  const lt = normalizeLoadTypeKey(loadType);
+  const cfg = LOAD_CONFIGS[lt] || LOAD_CONFIGS['Regular'];
+  const w = parseFloat(weight);
+  if (isNaN(w) || w <= 0) return 1;
+  if (w <= cfg.max) return 1;
+  return Math.ceil(w / cfg.max);
+}
+
+function formatLoadDisplay(loadType, weight, count) {
+  const lt = normalizeLoadTypeKey(loadType);
+  const cfg = LOAD_CONFIGS[lt] || LOAD_CONFIGS['Regular'];
+  const w = parseFloat(weight);
+  const safeW = (!isNaN(w) && w > 0) ? +w.toFixed(2) : 0;
+  const cnt = count && count >= 1 ? count : computeLoadCount(lt, safeW || cfg.defaultVal);
+  const unitWord = cfg.unit === 'pc' ? (cnt === 1 ? 'pc' : 'pcs') : 'kilo';
+  const loadWord = cnt === 1 ? 'load' : 'loads';
+  return `${safeW}${unitWord} (${cnt} ${loadWord})`;
+}
+
+function computeTotal(serviceType, loadType, loadWeight, soapQty, fabconQty, bleachQty, colorSafeQty, plasticQty, extraDryQty, mode) {
+  const srv = normalizeServiceKey(serviceType || 'Full Package', mode);
+  const basePerLoad = SERVICE_PRICES[srv] !== undefined ? SERVICE_PRICES[srv] : SERVICE_PRICES['Full Package'];
+  const loads = computeLoadCount(loadType, loadWeight);
+  const serviceTotal = basePerLoad * loads;
+  const addons =
+    (sanitizeQty(soapQty) * ADDON_PRICES.soap) +
+    (sanitizeQty(fabconQty) * ADDON_PRICES.fabcon) +
+    (sanitizeQty(bleachQty) * ADDON_PRICES.bleach) +
+    (sanitizeQty(colorSafeQty) * ADDON_PRICES.color_safe) +
+    (sanitizeQty(plasticQty) * ADDON_PRICES.plastic) +
+    (sanitizeQty(extraDryQty) * ADDON_PRICES.extra_dry);
+  return +(serviceTotal + addons).toFixed(2);
+}
+
+function formatAddonsSpeech(soapQty, fabconQty, bleachQty, colorSafeQty, plasticQty, extraDryQty) {
+  const entries = [
+    ['soap', sanitizeQty(soapQty)],
+    ['fabcon', sanitizeQty(fabconQty)],
+    ['bleach', sanitizeQty(bleachQty)],
+    ['color safe', sanitizeQty(colorSafeQty)],
+    ['plastic', sanitizeQty(plasticQty)],
+    ['extra dry', sanitizeQty(extraDryQty)]
+  ];
+  const parts = entries.filter(([, q]) => q > 0).map(([label, q]) => `${q} ${label}`);
+  return parts.length ? parts.join(' and ') : 'no add-ons';
+}
+
+function syncMicStatusImmediate() {
+  shouldListen = true;
+  if (!statusMsg) return;
+  if (!SpeechRecognition) {
+    statusMsg.innerText = 'SpeechRecognition is not supported in this browser. Use Google Chrome.';
+    return;
+  }
+  if (micBadge) {
+    micBadge.innerText = 'Hands-Free Mic Active';
+  }
+  statusMsg.innerText = guidedStep === 'IDLE'
+    ? 'Listening hands-free. Say LabaQT new order to start.'
+    : `Listening for ${formatStepLabel(guidedStep)}.`;
+}
+
+function resetStepBuffer() {
+  stepBuffer = "";
+  if (stepSilenceTimer) {
+    clearTimeout(stepSilenceTimer);
+    stepSilenceTimer = null;
+  }
+}
+
+function speak(text, onDone) {
+  shouldListen = true;
+  resetStepBuffer();
+  if (!('speechSynthesis' in window)) {
+    if (onDone) onDone();
+    syncMicStatusImmediate();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  isSpeaking = true;
+  pauseRecognition();
+  syncMicStatusImmediate();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 1.1;
+  utter.onend = () => {
+    isSpeaking = false;
+    if (onDone) onDone();
+    resumeRecognition();
+    syncMicStatusImmediate();
+  };
+  utter.onerror = () => {
+    isSpeaking = false;
+    if (onDone) onDone();
+    resumeRecognition();
+    syncMicStatusImmediate();
+  };
+  window.speechSynthesis.speak(utter);
+}
+
+function pauseRecognition() {
+  if (recognition && recognitionRunning) {
+    try { recognition.stop(); } catch (e) {}
+  }
+}
+
+function resumeRecognition() {
+  shouldListen = true;
+  if (isSpeaking || !recognition || recognitionRunning) return;
+  try { recognition.start(); } catch (e) {}
+}
+
+function ensureMicAlive() {
+  shouldListen = true;
+  if (!SpeechRecognition || !recognition) return;
+  if (micBadge) {
+    micBadge.innerText = 'Hands-Free Mic Active';
+  }
+  if (!isSpeaking && !recognitionRunning) {
+    try { recognition.start(); } catch (e) {}
+  }
+}
+
+function highlightActiveBox(stepName) {
+  ['name', 'phone', 'email', 'fulfillment', 'address', 'load_type', 'load', 'service', 'soap', 'fabcon', 'bleach', 'color_safe', 'plastic', 'extra_dry'].forEach(k => {
+    const el = document.getElementById('box-' + k);
+    if (el) el.classList.remove('active-step');
+  });
+  const active = document.getElementById('box-' + stepName.toLowerCase());
+  if (active) active.classList.add('active-step');
+  syncMicStatusImmediate();
+}
+
+function applyFulfillmentRuleToDraftAndUI(mode) {
+  const normalizedMode = normalizeFulfillmentKey(mode);
+  const fulfillmentSelect = document.getElementById('gFulfillmentInput');
+  const serviceSelect = document.getElementById('gServiceInput');
+  const addrBox = document.getElementById('box-address');
+  const addrInput = document.getElementById('gAddressInput');
+  draftOrder.fulfillmentMode = normalizedMode;
+  fulfillmentSelect.value = normalizedMode;
+  if (requiresDeliveryAddr(normalizedMode)) {
+    addrBox.style.display = 'block';
+    draftOrder.serviceType = 'Pick-up/Delivery';
+    syncServiceSelectOptions(normalizedMode, 'Pick-up/Delivery');
+    serviceSelect.value = 'Pick-up/Delivery';
+  } else {
+    addrBox.style.display = 'none';
+    addrInput.value = "";
+    draftOrder.deliveryAddress = "";
+    const safeSrv = draftOrder.serviceType && draftOrder.serviceType !== 'Pick-up/Delivery'
+      ? normalizeServiceKey(draftOrder.serviceType, normalizedMode)
+      : '';
+    draftOrder.serviceType = safeSrv;
+    syncServiceSelectOptions(normalizedMode, safeSrv);
+    serviceSelect.value = safeSrv;
+  }
+}
+
+function handleFulfillmentChange() {
+  const mode = document.getElementById('gFulfillmentInput').value;
+  applyFulfillmentRuleToDraftAndUI(mode);
+  syncFromInputs();
+  ensureMicAlive();
+}
+
+function handleLoadTypeChange() {
+  const lt = normalizeLoadTypeKey(document.getElementById('gLoadTypeInput').value);
+  const cfg = LOAD_CONFIGS[lt];
+  document.getElementById('gLoadLimitHint').innerText = cfg.hint;
+  syncFromInputs();
+  ensureMicAlive();
+}
+
+function renderDraftForm() {
+  const lt = normalizeLoadTypeKey(draftOrder.loadType || 'Regular');
+  const cfg = LOAD_CONFIGS[lt];
+  document.getElementById('gOrderId').innerText = '#' + draftOrder.orderId;
+  document.getElementById('gTime').innerText = draftOrder.time || '--:--:--';
+  document.getElementById('gNameInput').value = draftOrder.fullName || '';
+  document.getElementById('gPhoneInput').value = draftOrder.phone || '';
+  document.getElementById('gEmailInput').value = draftOrder.email || '';
+  applyFulfillmentRuleToDraftAndUI(draftOrder.fulfillmentMode || 'Walk-in');
+  document.getElementById('gAddressInput').value = requiresDeliveryAddr(draftOrder.fulfillmentMode)
+    ? (draftOrder.deliveryAddress || '')
+    : '';
+  document.getElementById('gLoadTypeInput').value = lt;
+  document.getElementById('gLoadLimitHint').innerText = cfg.hint;
+  document.getElementById('gLoadInput').value = draftOrder.loadWeight !== null ? draftOrder.loadWeight : '';
+  const cnt = computeLoadCount(lt, draftOrder.loadWeight || 0);
+  draftOrder.loadCount = cnt;
+  document.getElementById('gLoadSummaryText').innerText = formatLoadDisplay(lt, draftOrder.loadWeight || 0, cnt);
+  document.getElementById('gSoapQtyInput').value = sanitizeQty(draftOrder.soapQty);
+  document.getElementById('gFabconQtyInput').value = sanitizeQty(draftOrder.fabconQty);
+  document.getElementById('gBleachQtyInput').value = sanitizeQty(draftOrder.bleachQty);
+  document.getElementById('gColorSafeQtyInput').value = sanitizeQty(draftOrder.colorSafeQty);
+  document.getElementById('gPlasticQtyInput').value = sanitizeQty(draftOrder.plasticQty);
+  document.getElementById('gExtraDryQtyInput').value = sanitizeQty(draftOrder.extraDryQty);
+  document.getElementById('gTotal').innerText = 'P' + Number(draftOrder.totalPrice || 0).toFixed(2);
+}
+
+function syncFromInputs() {
+  draftOrder.fullName = document.getElementById('gNameInput').value.trim();
+  draftOrder.phone = document.getElementById('gPhoneInput').value.trim();
+  draftOrder.email = document.getElementById('gEmailInput').value.trim();
+  const selectedMode = normalizeFulfillmentKey(document.getElementById('gFulfillmentInput').value);
+  draftOrder.fulfillmentMode = selectedMode;
+  if (requiresDeliveryAddr(selectedMode)) {
+    document.getElementById('box-address').style.display = 'block';
+    draftOrder.deliveryAddress = document.getElementById('gAddressInput').value.trim();
+    draftOrder.serviceType = 'Pick-up/Delivery';
+    syncServiceSelectOptions(selectedMode, 'Pick-up/Delivery');
+    document.getElementById('gServiceInput').value = 'Pick-up/Delivery';
+  } else {
+    document.getElementById('box-address').style.display = 'none';
+    document.getElementById('gAddressInput').value = '';
+    draftOrder.deliveryAddress = '';
+    const rawSrv = document.getElementById('gServiceInput').value;
+    const safeSrv = rawSrv && rawSrv !== 'Pick-up/Delivery' ? normalizeServiceKey(rawSrv, selectedMode) : '';
+    draftOrder.serviceType = safeSrv;
+    syncServiceSelectOptions(selectedMode, safeSrv);
+    document.getElementById('gServiceInput').value = safeSrv;
+  }
+
+  draftOrder.loadType = normalizeLoadTypeKey(document.getElementById('gLoadTypeInput').value);
+  const cfg = LOAD_CONFIGS[draftOrder.loadType];
+  document.getElementById('gLoadLimitHint').innerText = cfg.hint;
+  const rawLoad = parseFloat(document.getElementById('gLoadInput').value);
+  if (!isNaN(rawLoad) && rawLoad > 0) {
+    draftOrder.loadWeight = +rawLoad.toFixed(2);
+  } else {
+    draftOrder.loadWeight = null;
+  }
+  draftOrder.loadCount = computeLoadCount(draftOrder.loadType, draftOrder.loadWeight || 0);
+  document.getElementById('gLoadSummaryText').innerText = formatLoadDisplay(draftOrder.loadType, draftOrder.loadWeight || 0, draftOrder.loadCount);
+
+  draftOrder.soapQty = sanitizeQty(document.getElementById('gSoapQtyInput').value);
+  draftOrder.fabconQty = sanitizeQty(document.getElementById('gFabconQtyInput').value);
+  draftOrder.bleachQty = sanitizeQty(document.getElementById('gBleachQtyInput').value);
+  draftOrder.colorSafeQty = sanitizeQty(document.getElementById('gColorSafeQtyInput').value);
+  draftOrder.plasticQty = sanitizeQty(document.getElementById('gPlasticQtyInput').value);
+  draftOrder.extraDryQty = sanitizeQty(document.getElementById('gExtraDryQtyInput').value);
+
+  draftOrder.totalPrice = computeTotal(
+    draftOrder.serviceType, draftOrder.loadType, draftOrder.loadWeight || 0,
+    draftOrder.soapQty, draftOrder.fabconQty, draftOrder.bleachQty,
+    draftOrder.colorSafeQty, draftOrder.plasticQty, draftOrder.extraDryQty,
+    draftOrder.fulfillmentMode
+  );
+  document.getElementById('gTotal').innerText = 'P' + draftOrder.totalPrice.toFixed(2);
+}
+
+function buildSummarySpeechText() {
+  syncFromInputs();
+  const addonsSpeech = formatAddonsSpeech(
+    draftOrder.soapQty, draftOrder.fabconQty, draftOrder.bleachQty,
+    draftOrder.colorSafeQty, draftOrder.plasticQty, draftOrder.extraDryQty
+  );
+  const cfg = LOAD_CONFIGS[normalizeLoadTypeKey(draftOrder.loadType)];
+  const qtyVal = draftOrder.loadWeight || 0;
+  const unitLabel = cfg.unit === 'pc' ? 'pieces' : 'kilos';
+  const loadWord = draftOrder.loadCount === 1 ? 'load' : 'loads';
+  const addrSpeech = requiresDeliveryAddr(draftOrder.fulfillmentMode)
+    ? `delivery address ${draftOrder.deliveryAddress || 'none'}, `
+    : '';
+  return (
+    `Order number ${draftOrder.orderId}, time ${draftOrder.time}, ` +
+    `customer name ${draftOrder.fullName || 'Walk-in Customer'}, ` +
+    `phone ${draftOrder.phone || 'none'}, ` +
+    `email ${draftOrder.email || 'none'}, ` +
+    `service mode ${draftOrder.fulfillmentMode}, ` +
+    `${addrSpeech}` +
+    `load type ${draftOrder.loadType}, ` +
+    `load ${qtyVal} ${unitLabel}, ${draftOrder.loadCount} ${loadWord}, ` +
+    `service ${draftOrder.serviceType || 'Full Package'}, ` +
+    `add-ons ${addonsSpeech}, ` +
+    `and total ${draftOrder.totalPrice.toFixed(2)} pesos. ` +
+    `Please say confirm to save or say edit to change any field.`
+  );
+}
+
+function readFullSummary() {
+  ensureMicAlive();
+  const promptMsg = "Please say confirm to save or say edit to change any field.";
+  document.getElementById('guidedPromptText').innerText = promptMsg;
+  speak(buildSummarySpeechText());
+}
+
+async function startGuidedOrderForm() {
+  shouldListen = true;
+  resetStepBuffer();
+  lastProcessedKey = "";
+  editingSingleField = false;
+  lastEditedStep = "";
+  lastEditedPrompt = "";
+  pendingEditLabel = "";
+  pendingEditValue = "";
+  try {
+    const res = await fetch('/next-order-id');
+    if (res.status === 401) {
+      window.location.href = '/login';
+      return;
+    }
+    const data = await res.json();
+    draftOrder.orderId = data.next_order_id || draftOrder.orderId;
+  } catch (e) {}
+
+  draftOrder.time = formatNowTime();
+  draftOrder.fullName = "";
+  draftOrder.phone = "";
+  draftOrder.email = "";
+  draftOrder.fulfillmentMode = 'Walk-in';
+  draftOrder.deliveryAddress = "";
+  draftOrder.loadType = 'Regular';
+  draftOrder.loadWeight = null;
+  draftOrder.loadCount = 1;
+  draftOrder.serviceType = "";
+  draftOrder.soapQty = 0;
+  draftOrder.fabconQty = 0;
+  draftOrder.bleachQty = 0;
+  draftOrder.colorSafeQty = 0;
+  draftOrder.plasticQty = 0;
+  draftOrder.extraDryQty = 0;
+  draftOrder.totalPrice = 0;
+
+  document.getElementById('guidedOrderPanel').style.display = 'block';
+  renderDraftForm();
+  guidedStep = 'NAME';
+  highlightActiveBox('NAME');
+  ensureMicAlive();
+  const promptMsg = "New form created. What is your name? You can say it normally or spell it out letter by letter.";
+  document.getElementById('guidedPromptText').innerText = promptMsg;
+  speak(promptMsg);
+}
+
+function cancelGuidedOrder() {
+  shouldListen = true;
+  resetStepBuffer();
+  lastProcessedKey = "";
+  editingSingleField = false;
+  lastEditedStep = "";
+  lastEditedPrompt = "";
+  pendingEditLabel = "";
+  pendingEditValue = "";
+  guidedStep = 'IDLE';
+  document.getElementById('guidedOrderPanel').style.display = 'none';
+  document.getElementById('guidedPromptText').innerText = "";
+  syncMicStatusImmediate();
+  speak("Order cancelled. Returning to dashboard.");
+}
+
+function isSpelledSequence(raw) {
+  const cleaned = (raw || "")
+    .toLowerCase()
+    .replace(/\b(spell|spelling|spelled|letter|letters|space|spaces|dot|at|underscore|dash|hyphen)\b/g, ' ')
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .trim();
+  if (!cleaned) return false;
+  const tokens = cleaned.split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return false;
+  let singleOrLetterTokens = 0;
+  for (const t of tokens) {
+    if (/^[a-z0-9]$/.test(t) || LETTER_WORDS[t] !== undefined) {
+      singleOrLetterTokens++;
+    }
+  }
+  return singleOrLetterTokens >= Math.ceil(tokens.length * 0.75);
+}
+
+function parseSpelledText(raw, mode) {
+  let s = (raw || "")
+    .toLowerCase()
+    .replace(/\b(my name is|name is|my email is|email is|my address is|address is|spell it|spell)\b/gi, ' ')
+    .trim();
+
+  if (mode === 'email') {
+    s = s
+      .replace(/\b(at sign|at)\b/gi, ' @ ')
+      .replace(/\b(dot|period)\b/gi, ' . ')
+      .replace(/\b(underscore)\b/gi, ' _ ')
+      .replace(/\b(dash|hyphen)\b/gi, ' - ')
+      .replace(/\b(space)\b/gi, ' ');
+  } else {
+    s = s
+      .replace(/\b(comma)\b/gi, ' , ')
+      .replace(/\b(dash|hyphen)\b/gi, ' - ')
+      .replace(/\b(slash)\b/gi, ' / ')
+      .replace(/\b(space|next word|blank)\b/gi, ' | ');
+  }
+
+  const parts = s.split(/(\s+|\||@|\.|_|-|,|\/)/).map(p => p.trim()).filter(Boolean);
+  let result = "";
+  for (const tok of parts) {
+    if (tok === '|') {
+      if (!result.endsWith(' ') && result.length > 0) result += ' ';
+    } else if (['@', '.', '_', '-', ',', '/'].includes(tok)) {
+      result += tok;
+    } else if (/^[a-z0-9]$/.test(tok)) {
+      result += tok;
+    } else if (LETTER_WORDS[tok] !== undefined) {
+      result += LETTER_WORDS[tok];
+    } else if (/^\d+$/.test(tok)) {
+      result += tok;
+    } else {
+      if (mode === 'name' || mode === 'address') {
+        if (!result.endsWith(' ') && result.length > 0) result += ' ';
+        result += tok;
+      } else {
+        result += tok;
+      }
+    }
+  }
+
+  result = result.replace(/\s+/g, ' ').trim();
+  if (mode === 'email') {
+    result = result.replace(/\s+/g, '');
+  } else if (mode === 'name' || mode === 'address') {
+    result = result.replace(/\b\w/g, c => c.toUpperCase());
+  }
+  return result;
+}
+
+function parseNameFromSpeech(raw) {
+  const stripped = (raw || "").replace(/\b(my name is|name is)\b/gi, '').trim();
+  if (isSpelledSequence(stripped)) {
+    return parseSpelledText(stripped, 'name') || 'Walk-in Customer';
+  }
+  return stripped.replace(/\b\w/g, c => c.toUpperCase()) || 'Walk-in Customer';
+}
+
+function parseAddressFromSpeech(raw) {
+  const stripped = (raw || "").replace(/\b(my address is|address is)\b/gi, '').trim();
+  if (isSpelledSequence(stripped)) {
+    return parseSpelledText(stripped, 'address');
+  }
+  return stripped;
+}
+
+function parseEmailLive(raw) {
+  const stripped = (raw || "").replace(/\b(my email is|email is)\b/gi, '').trim();
+  if (isSpelledSequence(stripped)) {
+    return parseSpelledText(stripped, 'email');
+  }
+  return normalizeNumbers(stripped)
+    .replace(/\s+at\s+sign\s+/gi, '@')
+    .replace(/\s+at\s+/gi, '@')
+    .replace(/\s+that\s+/gi, '@')
+    .replace(/\s+dot\s+/gi, '.')
+    .replace(/\s+underscore\s+/gi, '_')
+    .replace(/\s+dash\s+/gi, '-')
+    .replace(/\s+gmail\s+com\b/gi, 'gmail.com')
+    .replace(/\s+yahoo\s+com\b/gi, 'yahoo.com')
+    .replace(/\s+/g, '');
+}
+
+function parseEmailFromSpeech(raw) {
+  const cleaned = parseEmailLive(raw);
+  const match = cleaned.match(/[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+/);
+  return match ? match[0] : "";
+}
+
+function parsePhoneDigits(raw) {
+  let digits = (raw || "")
+    .toLowerCase()
+    .replace(/\b(zero|oh|zilch|nada|none)\b/g, "0")
+    .replace(/\b(one|a|an)\b/g, "1")
+    .replace(/\b(two|to|too)\b/g, "2")
+    .replace(/\b(three)\b/g, "3")
+    .replace(/\b(four|for)\b/g, "4")
+    .replace(/\b(five)\b/g, "5")
+    .replace(/\b(six)\b/g, "6")
+    .replace(/\b(seven)\b/g, "7")
+    .replace(/\b(eight)\b/g, "8")
+    .replace(/\b(nine)\b/g, "9")
+    .replace(/\D/g, "");
+
+  if (digits.startsWith("639") && digits.length >= 11) {
+    digits = "0" + digits.slice(2);
+  }
+
+  return digits.slice(0, 11);
+}
+
+function parseFulfillmentFromSpeech(raw) {
+  const low = (raw || "").toLowerCase().trim();
+  const hasPick = /\b(pick\s*up|pickup|pick)\b/i.test(low);
+  const hasDeliv = /\b(delivery|deliver|delvery)\b/i.test(low);
+  if (hasPick && hasDeliv) {
+    return 'Pick-up and Delivery';
+  }
+  if (hasDeliv) {
+    return 'Delivery';
+  }
+  if (/\b(walk\s*in|walkin|pick\s*up\s*only|pickup\s*only|drop\s*off|dropoff)\b/i.test(low)) {
+    return 'Walk-in';
+  }
+  return 'Walk-in';
+}
+function parseLoadTypeFromSpeech(raw) {
+  const low = normalizeNumbers(raw);
+  if (/\b(comforter|bedding|duvet|blanket)\b/i.test(low)) {
+    return 'Comforter';
+  }
+  if (/\b(heavy\s*linen|heavy|linens|towel|towels|bedsheet|bedsheets|curtain|denim jacket)\b/i.test(low)) {
+    return 'Heavy Clothes / Linens';
+  }
+  return 'Regular';
+}
+
+function parseLoadFromSpeech(raw, loadType) {
+  const lt = normalizeLoadTypeKey(loadType || 'Regular');
+  const cfg = LOAD_CONFIGS[lt] || LOAD_CONFIGS['Regular'];
+  const norm = normalizeNumbers(raw);
+  const match = norm.match(/(\d+(?:\.\d+)?)/);
+  if (match) {
+    const val = parseFloat(match[1]);
+    if (!isNaN(val) && val > 0) return +val.toFixed(2);
+  }
+  return cfg.defaultVal;
+}
+
+function parseServiceFromSpeech(raw, mode) {
+  const s = normalizeNumbers(raw);
+  const canonMode = normalizeFulfillmentKey(mode || draftOrder.fulfillmentMode || 'Walk-in');
+  if (requiresDeliveryAddr(canonMode)) {
+    return 'Pick-up/Delivery';
+  }
+  if (/\b(wash\s*(?:and|&|at)?\s*dry|wash\s*dry|155)\b/i.test(s) && !/\b(full|fold)\b/i.test(s)) {
+    return 'Wash and Dry';
+  }
+  if (/\b(wash\s*only|80)\b/i.test(s) || (/\b(wash)\b/i.test(s) && !/\b(dry|fold|full|package|delivery)\b/i.test(s))) {
+    return 'Wash Only';
+  }
+  return 'Full Package';
+}
+
+function parseSingleQtyFromSpeech(raw, keywords) {
+  const norm = normalizeNumbers(raw);
+  if (/\b(none|skip|no|zero)\b/i.test(norm) && !/\d/.test(norm)) {
+    return 0;
+  }
+  const numMatch = norm.match(/(\d+(?:\.\d+)?)/);
+  if (numMatch) {
+    return sanitizeQty(Math.round(parseFloat(numMatch[1])));
+  }
+  if (new RegExp('\\b(' + keywords.join('|') + ')\\b', 'i').test(norm)) {
+    return 1;
+  }
+  return 0;
+}
+
+function isSkipPhoneText(text) {
+  return /\b(skip|none|no\s+number|no\s+phone|no\s+cellphone)\b/i.test(text);
+}
+
+function isSkipEmailText(text) {
+  return /\b(skip|none|no\s+email|no\s+mail)\b/i.test(text);
+}
+
+function isAffirmativeText(text) {
+  return /\b(yes|yeah|yep|correct|right|true|confirm|okay|ok|save|submit)\b/i.test(text);
+}
+
+function isNegativeText(text) {
+  return /\b(no|nope|wrong|incorrect|cancel|edit|change)\b/i.test(text);
+}
+
+function isDoneEditingText(text) {
+  return /\b(none|zero|no|nothing|done|finish|finished|nope|no\s+more)\b/i.test(text);
+}
+
+function promptLoadWeightStep(prefixText) {
+  const lt = normalizeLoadTypeKey(draftOrder.loadType);
+  const cfg = LOAD_CONFIGS[lt] || LOAD_CONFIGS['Regular'];
+  guidedStep = 'LOAD';
+  highlightActiveBox('LOAD');
+  const askQ = cfg.unit === 'pc'
+    ? "How many comforters?"
+    : "How many kilos?";
+  const msg = prefixText ? `${prefixText} ${askQ}` : askQ;
+  if (editingSingleField) {
+    lastEditedStep = 'LOAD';
+    lastEditedPrompt = msg;
+  }
+  document.getElementById('guidedPromptText').innerText = msg;
+  speak(msg);
+}
+
+function promptLoadTypeStep(prefixText) {
+  guidedStep = 'LOAD_TYPE';
+  highlightActiveBox('LOAD_TYPE');
+  const askQ = "What type of load? Regular clothes, heavy clothes and linens, or comforter?";
+  const msg = prefixText ? `${prefixText} ${askQ}` : askQ;
+  if (editingSingleField) {
+    lastEditedStep = 'LOAD_TYPE';
+    lastEditedPrompt = msg;
+  }
+  document.getElementById('guidedPromptText').innerText = msg;
+  speak(msg);
+}
+
+function promptNextAfterFulfillment() {
+  if (requiresDeliveryAddr(draftOrder.fulfillmentMode)) {
+    draftOrder.serviceType = 'Pick-up/Delivery';
+    syncServiceSelectOptions(draftOrder.fulfillmentMode, 'Pick-up/Delivery');
+    guidedStep = 'ADDRESS';
+    highlightActiveBox('ADDRESS');
+    const msg = "Service is set to pick-up and delivery. What is the delivery address? You can speak it or spell it out.";
+    if (editingSingleField) {
+      lastEditedStep = 'ADDRESS';
+      lastEditedPrompt = msg;
+    }
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+  } else {
+    draftOrder.deliveryAddress = "";
+    applyFulfillmentRuleToDraftAndUI(draftOrder.fulfillmentMode);
+    syncFromInputs();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Service Mode', draftOrder.fulfillmentMode);
+      return;
+    }
+    promptLoadTypeStep("");
+  }
+}
+
+function mergeAddressParts(prevAddr, nextPart) {
+  const a = (prevAddr || "").replace(/\b(my address is|address is)\b/gi, '').trim();
+  const b = (nextPart || "").replace(/\b(my address is|address is)\b/gi, '').trim();
+  if (!a) return b;
+  if (!b) return a;
+  const aLow = a.toLowerCase();
+  const bLow = b.toLowerCase();
+  if (aLow === bLow || aLow.endsWith(bLow)) return a;
+  if (bLow.startsWith(aLow)) return b;
+  return `${a} ${b}`.replace(/\s+/g, ' ').trim();
+}
+
+function announceEditedFieldAndAskCorrect(label, newVal) {
+  pendingEditLabel = label;
+  pendingEditValue = String(newVal);
+  guidedStep = 'VERIFY_EDIT';
+  highlightActiveBox('NONE');
+  const msg = `New ${label}: ${pendingEditValue}. Is this correct?`;
+  document.getElementById('guidedPromptText').innerText = msg;
+  speak(msg);
+}
+
+function askIfMoreEdits() {
+  guidedStep = 'ASK_MORE_EDITS';
+  highlightActiveBox('NONE');
+  const msg = "Do you have anything else to edit?";
+  document.getElementById('guidedPromptText').innerText = msg;
+  speak(msg);
+}
+
+function scheduleFastStep(rawSpeech, isFinalChunk) {
+  shouldListen = true;
+  if (isSpeaking || guidedStep === 'IDLE') return;
+
+  const chunk = rawSpeech.trim();
+  if (!chunk) return;
+
+  if (guidedStep === 'ADDRESS') {
+    if (!isFinalChunk) {
+      const liveCombined = mergeAddressParts(stepBuffer, chunk);
+      document.getElementById('gAddressInput').value = isSpelledSequence(liveCombined)
+        ? parseAddressFromSpeech(liveCombined)
+        : liveCombined;
+    } else {
+      const combinedFinal = mergeAddressParts(stepBuffer, chunk);
+      const key = `ADDRESS:${combinedFinal.toLowerCase()}`;
+      if (key === lastProcessedKey) return;
+      stepBuffer = combinedFinal;
+      document.getElementById('gAddressInput').value = isSpelledSequence(combinedFinal)
+        ? parseAddressFromSpeech(combinedFinal)
+        : combinedFinal;
+    }
+  } else {
+    const key = `${guidedStep}:${chunk.toLowerCase()}`;
+    if (isFinalChunk && key === lastProcessedKey) return;
+    stepBuffer = chunk;
+    if (guidedStep === 'NAME') {
+      document.getElementById('gNameInput').value = parseNameFromSpeech(chunk);
+    } else if (guidedStep === 'PHONE') {
+      if (!isSkipPhoneText(chunk)) {
+        document.getElementById('gPhoneInput').value = parsePhoneDigits(chunk);
+      }
+    } else if (guidedStep === 'EMAIL') {
+      if (!isSkipEmailText(chunk)) {
+        document.getElementById('gEmailInput').value = parseEmailLive(chunk);
+      }
+    }
+  }
+
+  if (guidedStep === 'PHONE' && isSkipPhoneText(chunk)) {
+    lastProcessedKey = `${guidedStep}:${chunk.toLowerCase()}`;
+    resetStepBuffer();
+    finalizeGuidedStep(chunk);
+    return;
+  }
+  if (guidedStep === 'EMAIL' && isSkipEmailText(chunk)) {
+    lastProcessedKey = `${guidedStep}:${chunk.toLowerCase()}`;
+    resetStepBuffer();
+    finalizeGuidedStep(chunk);
+    return;
+  }
+  if (guidedStep === 'VERIFY_EDIT' && /\b(yes|yeah|yep|correct|right|no|nope|wrong|incorrect)\b/i.test(chunk)) {
+    lastProcessedKey = `${guidedStep}:${chunk.toLowerCase()}`;
+    resetStepBuffer();
+    finalizeGuidedStep(chunk);
+    return;
+  }
+  if (guidedStep === 'ASK_MORE_EDITS' && /\b(none|zero|no|nothing|done|finish|finished|nope|no\s+more)\b/i.test(chunk)) {
+    lastProcessedKey = `${guidedStep}:${chunk.toLowerCase()}`;
+    resetStepBuffer();
+    finalizeGuidedStep(chunk);
+    return;
+  }
+  if (guidedStep === 'CONFIRM' && /\b(confirm|yes|save|okay|ok|submit|cancel|no|abort)\b/i.test(chunk)) {
+    lastProcessedKey = `${guidedStep}:${chunk.toLowerCase()}`;
+    resetStepBuffer();
+    finalizeGuidedStep(chunk);
+    return;
+  }
+
+  if (stepSilenceTimer) clearTimeout(stepSilenceTimer);
+  let waitMs = 350;
+  if (guidedStep === 'ADDRESS') {
+    waitMs = 3500;
+  } else if (guidedStep === 'FULFILLMENT') {
+    waitMs = 900;
+  } else if (guidedStep === 'ASK_MORE_EDITS') {
+    waitMs = 900;
+  } else if (guidedStep === 'PHONE' || guidedStep === 'EMAIL' || guidedStep === 'NAME') {
+    waitMs = 800;
+  }
+  stepSilenceTimer = setTimeout(() => {
+    const textToRun = stepBuffer;
+    resetStepBuffer();
+    if (!textToRun || isSpeaking || guidedStep === 'IDLE') return;
+    lastProcessedKey = `${guidedStep}:${textToRun.toLowerCase()}`;
+    finalizeGuidedStep(textToRun);
+  }, waitMs);
+}
+
+function goToConfirmStep() {
+  editingSingleField = false;
+  lastEditedStep = "";
+  lastEditedPrompt = "";
+  pendingEditLabel = "";
+  pendingEditValue = "";
+  draftOrder.loadCount = computeLoadCount(draftOrder.loadType, draftOrder.loadWeight || 0);
+  draftOrder.totalPrice = computeTotal(
+    draftOrder.serviceType, draftOrder.loadType, draftOrder.loadWeight || 0,
+    draftOrder.soapQty, draftOrder.fabconQty, draftOrder.bleachQty,
+    draftOrder.colorSafeQty, draftOrder.plasticQty, draftOrder.extraDryQty,
+    draftOrder.fulfillmentMode
+  );
+  renderDraftForm();
+  guidedStep = 'CONFIRM';
+  highlightActiveBox('NONE');
+  const summarySpeech = buildSummarySpeechText();
+  const promptMsg = "Please say confirm to save or say edit to change any field.";
+  document.getElementById('guidedPromptText').innerText = promptMsg;
+  speak(summarySpeech);
+}
+
+function finalizeGuidedStep(clean) {
+  if (!clean) return;
+  const lower = clean.toLowerCase();
+
+  if (guidedStep === 'NAME') {
+    draftOrder.fullName = parseNameFromSpeech(clean);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Customer Name', draftOrder.fullName);
+      return;
+    }
+    guidedStep = 'PHONE';
+    highlightActiveBox('PHONE');
+    const msg = "What is your phone number?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'PHONE') {
+    if (isSkipPhoneText(lower)) {
+      draftOrder.phone = '09999999999';
+      renderDraftForm();
+      if (editingSingleField) {
+        announceEditedFieldAndAskCorrect('Phone Number', draftOrder.phone);
+        return;
+      }
+      guidedStep = 'EMAIL';
+      highlightActiveBox('EMAIL');
+      const msg = "What is your email address? You can say it or spell it out.";
+      document.getElementById('guidedPromptText').innerText = msg;
+      speak(msg);
+      return;
+    }
+    const digits = parsePhoneDigits(clean);
+    const match = digits.match(/^09\d{9}$/);
+    if (!match) {
+      stepBuffer = digits;
+      document.getElementById('gPhoneInput').value = digits;
+      document.getElementById('guidedPromptText').innerText =
+        `Captured ${digits.length} of 11 digits (${digits}). Please say the remaining numbers...`;
+      return;
+    }
+    draftOrder.phone = match[0];
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Phone Number', draftOrder.phone);
+      return;
+    }
+    guidedStep = 'EMAIL';
+    highlightActiveBox('EMAIL');
+    const msg = "What is your email address? You can say it or spell it out.";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'EMAIL') {
+    if (isSkipEmailText(lower)) {
+      draftOrder.email = 'customer@email.com';
+      renderDraftForm();
+      if (editingSingleField) {
+        announceEditedFieldAndAskCorrect('Email', draftOrder.email);
+        return;
+      }
+      guidedStep = 'FULFILLMENT';
+      highlightActiveBox('FULFILLMENT');
+      const msg = "What is the service mode? Walk-in, delivery, or pick up and delivery?";
+      document.getElementById('guidedPromptText').innerText = msg;
+      speak(msg);
+      return;
+    }
+    const parsedEmail = parseEmailFromSpeech(clean);
+    if (!parsedEmail) {
+      stepBuffer = clean;
+      document.getElementById('gEmailInput').value = parseEmailLive(clean);
+      document.getElementById('guidedPromptText').innerText = `Listening for full email (${parseEmailLive(clean)})... Please continue or say "skip".`;
+      return;
+    }
+    draftOrder.email = parsedEmail;
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Email', draftOrder.email);
+      return;
+    }
+    guidedStep = 'FULFILLMENT';
+    highlightActiveBox('FULFILLMENT');
+    const msg = "What is the service mode? Walk-in, delivery, or pick up and delivery?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'FULFILLMENT') {
+    const chosenMode = parseFulfillmentFromSpeech(clean);
+    applyFulfillmentRuleToDraftAndUI(chosenMode);
+    syncFromInputs();
+    promptNextAfterFulfillment();
+    return;
+  }
+
+  if (guidedStep === 'ADDRESS') {
+    draftOrder.deliveryAddress = parseAddressFromSpeech(clean);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Delivery Address', draftOrder.deliveryAddress);
+      return;
+    }
+    promptLoadTypeStep("");
+    return;
+  }
+
+  if (guidedStep === 'LOAD_TYPE') {
+    draftOrder.loadType = parseLoadTypeFromSpeech(clean);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Load Type', draftOrder.loadType);
+      return;
+    }
+    promptLoadWeightStep("");
+    return;
+  }
+
+  if (guidedStep === 'LOAD') {
+    draftOrder.loadWeight = parseLoadFromSpeech(clean, draftOrder.loadType);
+    draftOrder.loadCount = computeLoadCount(draftOrder.loadType, draftOrder.loadWeight);
+    renderDraftForm();
+    const disp = formatLoadDisplay(draftOrder.loadType, draftOrder.loadWeight, draftOrder.loadCount);
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Load', disp);
+      return;
+    }
+    if (requiresDeliveryAddr(draftOrder.fulfillmentMode)) {
+      draftOrder.serviceType = 'Pick-up/Delivery';
+      renderDraftForm();
+      guidedStep = 'SOAP';
+      highlightActiveBox('SOAP');
+      const msg = `${disp}. Service is automatically set to pick-up and delivery. How many soap would you like to add?`;
+      document.getElementById('guidedPromptText').innerText = msg;
+      speak(msg);
+      return;
+    }
+    guidedStep = 'SERVICE';
+    highlightActiveBox('SERVICE');
+    const msg = `${disp}. What service do you want? Wash only 80 pesos, wash and dry 155 pesos, or full package 180 pesos?`;
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'SERVICE') {
+    draftOrder.serviceType = parseServiceFromSpeech(clean, draftOrder.fulfillmentMode);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Service', draftOrder.serviceType);
+      return;
+    }
+    guidedStep = 'SOAP';
+    highlightActiveBox('SOAP');
+    const msg = "How many soap would you like to add?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'SOAP') {
+    draftOrder.soapQty = parseSingleQtyFromSpeech(clean, ['soap', 'detergent', 'powder', 'bar']);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Soap Quantity', draftOrder.soapQty);
+      return;
+    }
+    guidedStep = 'FABCON';
+    highlightActiveBox('FABCON');
+    const msg = "How many fabcon would you like to add?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'FABCON') {
+    draftOrder.fabconQty = parseSingleQtyFromSpeech(clean, ['fabcon', 'fabric\\s+conditioner', 'conditioner']);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Fabcon Quantity', draftOrder.fabconQty);
+      return;
+    }
+    guidedStep = 'BLEACH';
+    highlightActiveBox('BLEACH');
+    const msg = "How many bleach would you like to add?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'BLEACH') {
+    draftOrder.bleachQty = parseSingleQtyFromSpeech(clean, ['bleach', 'zonrox', 'clorox']);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Bleach Quantity', draftOrder.bleachQty);
+      return;
+    }
+    guidedStep = 'COLOR_SAFE';
+    highlightActiveBox('COLOR_SAFE');
+    const msg = "How many color safe would you like to add?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'COLOR_SAFE') {
+    draftOrder.colorSafeQty = parseSingleQtyFromSpeech(clean, ['color\\s+safe', 'colorsafe']);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Color Safe Quantity', draftOrder.colorSafeQty);
+      return;
+    }
+    guidedStep = 'PLASTIC';
+    highlightActiveBox('PLASTIC');
+    const msg = "How many plastic would you like to add?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'PLASTIC') {
+    draftOrder.plasticQty = parseSingleQtyFromSpeech(clean, ['plastic', 'bag']);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Plastic Quantity', draftOrder.plasticQty);
+      return;
+    }
+    guidedStep = 'EXTRA_DRY';
+    highlightActiveBox('EXTRA_DRY');
+    const msg = "How many extra dry would you like to add?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'EXTRA_DRY') {
+    draftOrder.extraDryQty = parseSingleQtyFromSpeech(clean, ['extra\\s+dry', 'extradry', 'extra']);
+    renderDraftForm();
+    if (editingSingleField) {
+      announceEditedFieldAndAskCorrect('Extra Dry Quantity', draftOrder.extraDryQty);
+      return;
+    }
+    goToConfirmStep();
+    return;
+  }
+
+  if (guidedStep === 'VERIFY_EDIT') {
+    if (isAffirmativeText(lower)) {
+      lastEditedStep = "";
+      lastEditedPrompt = "";
+      askIfMoreEdits();
+    } else if (isNegativeText(lower)) {
+      const targetStep = lastEditedStep || 'FABCON';
+      const retryMsg = lastEditedPrompt || "Okay, please say the correct value again.";
+      editingSingleField = true;
+      guidedStep = targetStep;
+      highlightActiveBox(targetStep);
+      document.getElementById('guidedPromptText').innerText = retryMsg;
+      speak(retryMsg);
+    } else {
+      const msg = `New ${pendingEditLabel}: ${pendingEditValue}. Is this correct? Say yes or no.`;
+      document.getElementById('guidedPromptText').innerText = msg;
+      speak(msg);
+    }
+    return;
+  }
+
+  if (guidedStep === 'ASK_MORE_EDITS') {
+    if (isDoneEditingText(lower)) {
+      goToConfirmStep();
+      return;
+    }
+    if (routeEditFieldCommand(lower)) {
+      return;
+    }
+    if (isAffirmativeText(lower)) {
+      const msg = "What field would you like to edit?";
+      document.getElementById('guidedPromptText').innerText = msg;
+      speak(msg);
+      return;
+    }
+    const msg = "Do you have anything else to edit?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return;
+  }
+
+  if (guidedStep === 'CONFIRM') {
+    if (/\b(confirm|yes|save|okay|ok|submit)\b/.test(lower)) {
+      submitGuidedOrder();
+    } else if (/\b(cancel|no|abort)\b/.test(lower)) {
+      cancelGuidedOrder();
+    } else if (routeEditFieldCommand(lower)) {
+      return;
+    } else {
+      const msg = "Please say confirm to save or say edit to change any field.";
+      document.getElementById('guidedPromptText').innerText = msg;
+      speak(msg);
+    }
+  }
+}
+
+function routeEditFieldCommand(lower) {
+  if (/\b(name)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'NAME';
+    lastEditedStep = 'NAME';
+    lastEditedPrompt = "Okay, what is the new name? You can say it or spell it out.";
+    highlightActiveBox('NAME');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(phone|number|cellphone)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'PHONE';
+    lastEditedStep = 'PHONE';
+    lastEditedPrompt = "Okay, what is the new phone number?";
+    highlightActiveBox('PHONE');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(email|mail)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'EMAIL';
+    lastEditedStep = 'EMAIL';
+    lastEditedPrompt = "Okay, what is the new email address? You can say it or spell it out.";
+    highlightActiveBox('EMAIL');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(address)\b/.test(lower)) {
+    editingSingleField = true;
+    if (!requiresDeliveryAddr(draftOrder.fulfillmentMode)) {
+      draftOrder.fulfillmentMode = 'Delivery';
+      applyFulfillmentRuleToDraftAndUI(draftOrder.fulfillmentMode);
+      syncFromInputs();
+    }
+    guidedStep = 'ADDRESS';
+    lastEditedStep = 'ADDRESS';
+    lastEditedPrompt = "Okay, what is the new delivery address? You can say it or spell it out.";
+    highlightActiveBox('ADDRESS');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(walk\s*in|pick|delivery|fulfillment|service\s*mode|mode)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'FULFILLMENT';
+    lastEditedStep = 'FULFILLMENT';
+    lastEditedPrompt = "Okay, what is the new service mode? Walk-in, delivery, or pick up and delivery?";
+    highlightActiveBox('FULFILLMENT');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(load\s+type|comforter|heavy|linen|regular)\b/.test(lower)) {
+    editingSingleField = true;
+    promptLoadTypeStep("Okay.");
+    return true;
+  }
+  if (/\b(load|kilo|kilos|kilogram|kilograms|weight|piece|pc)\b/.test(lower)) {
+    editingSingleField = true;
+    promptLoadWeightStep("Okay.");
+    return true;
+  }
+  if (/\b(service|wash|dry|fold|full|package)\b/.test(lower) && !/\b(extra\s+dry|extradry)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'SERVICE';
+    lastEditedStep = 'SERVICE';
+    lastEditedPrompt = requiresDeliveryAddr(draftOrder.fulfillmentMode)
+      ? "Okay, what service do you want? Wash only, wash and dry, full package, or pick up and delivery?"
+      : "Okay, what service do you want? Wash only, wash and dry, or full package?";
+    highlightActiveBox('SERVICE');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(soap|detergent)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'SOAP';
+    lastEditedStep = 'SOAP';
+    lastEditedPrompt = "Okay, how many soap would you like to add?";
+    highlightActiveBox('SOAP');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(fabcon|fabric\s+conditioner|conditioner)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'FABCON';
+    lastEditedStep = 'FABCON';
+    lastEditedPrompt = "Okay, how many fabcon would you like to add?";
+    highlightActiveBox('FABCON');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(bleach|zonrox)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'BLEACH';
+    lastEditedStep = 'BLEACH';
+    lastEditedPrompt = "Okay, how many bleach would you like to add?";
+    highlightActiveBox('BLEACH');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(color\s+safe|colorsafe)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'COLOR_SAFE';
+    lastEditedStep = 'COLOR_SAFE';
+    lastEditedPrompt = "Okay, how many color safe would you like to add?";
+    highlightActiveBox('COLOR_SAFE');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(plastic|bag)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'PLASTIC';
+    lastEditedStep = 'PLASTIC';
+    lastEditedPrompt = "Okay, how many plastic would you like to add?";
+    highlightActiveBox('PLASTIC');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(extra\s+dry|extradry|extra)\b/.test(lower)) {
+    editingSingleField = true;
+    guidedStep = 'EXTRA_DRY';
+    lastEditedStep = 'EXTRA_DRY';
+    lastEditedPrompt = "Okay, how many extra dry would you like to add?";
+    highlightActiveBox('EXTRA_DRY');
+    document.getElementById('guidedPromptText').innerText = lastEditedPrompt;
+    speak(lastEditedPrompt);
+    return true;
+  }
+  if (/\b(edit|change)\b/.test(lower)) {
+    editingSingleField = true;
+    const msg = "What field would you like to edit?";
+    document.getElementById('guidedPromptText').innerText = msg;
+    speak(msg);
+    return true;
+  }
+  return false;
+}
+
+async function submitGuidedOrder() {
+  if (isSubmittingOrder) return;
+  resetStepBuffer();
+  editingSingleField = false;
+  lastEditedStep = "";
+  lastEditedPrompt = "";
+  pendingEditLabel = "";
+  pendingEditValue = "";
+  syncFromInputs();
+  isSubmittingOrder = true;
+
+  const lt = normalizeLoadTypeKey(draftOrder.loadType || 'Regular');
+  const cfg = LOAD_CONFIGS[lt];
+  const finalWeight = draftOrder.loadWeight || cfg.defaultVal;
+  const finalMode = normalizeFulfillmentKey(draftOrder.fulfillmentMode || 'Walk-in');
+  const finalService = requiresDeliveryAddr(finalMode)
+    ? 'Pick-up/Delivery'
+    : normalizeServiceKey(draftOrder.serviceType || 'Full Package', finalMode);
+  const finalAddress = requiresDeliveryAddr(finalMode) ? (draftOrder.deliveryAddress || '') : '';
+
+  const payload = {
+    full_name: draftOrder.fullName || 'Walk-in Customer',
+    phone_number: draftOrder.phone || '09999999999',
+    email: draftOrder.email || 'customer@email.com',
+    fulfillment_mode: finalMode,
+    delivery_address: finalAddress,
+    load_type: lt,
+    load_weight: finalWeight,
+    service_type: finalService,
+    soap_qty: sanitizeQty(draftOrder.soapQty),
+    fabcon_qty: sanitizeQty(draftOrder.fabconQty),
+    bleach_qty: sanitizeQty(draftOrder.bleachQty),
+    color_safe_qty: sanitizeQty(draftOrder.colorSafeQty),
+    plastic_qty: sanitizeQty(draftOrder.plasticQty),
+    extra_dry_qty: sanitizeQty(draftOrder.extraDryQty)
+  };
+
+  document.getElementById('guidedPromptText').innerText = "Saving order and sending notification...";
+  try {
+    const res = await fetch('/create-guided-order', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (res.status === 401) {
+      window.location.href = '/login';
+      return;
+    }
+    const data = await res.json();
+    guidedStep = 'IDLE';
+    document.getElementById('guidedOrderPanel').style.display = 'none';
+    syncMicStatusImmediate();
+    speak("Order saved and notification sent. Returning to dashboard.", () => {
+      window.location.href = data.redirect_url || '/';
+    });
+  } catch (err) {
+    isSubmittingOrder = false;
+    document.getElementById('guidedPromptText').innerText = "Error saving order. Please try again.";
+    ensureMicAlive();
+  }
+}
+
+function handleDashboardVoiceCommand(rawSpeech) {
+  const lower = rawSpeech.toLowerCase().trim();
+  if (!lower) return;
+
+  const triggers = [
+    'labaqt new order',
+    'labaqt start order',
+    'new order',
+    'start order'
+  ];
+  if (triggers.some(t => lower.includes(t))) {
+    startGuidedOrderForm();
+    return;
+  }
+
+  const editMatch = lower.match(/\b(?:edit|change|update)\s+(?:order\s*#?\s*)?(\d+)\s+(name|phone|number|email|address|load|kilo|kilos|kilograms|service|soap|fabcon|bleach|color\s+safe|plastic|extra\s+dry)\s+(?:to)?\s*(.+)/i);
+  if (editMatch) {
+    const targetOrderId = parseInt(editMatch[1], 10);
+    const fieldKey = editMatch[2].toLowerCase().replace(/\s+/g, '');
+    const rawVal = editMatch[3].trim();
+    const updatePayload = {};
+    if (['name'].includes(fieldKey)) {
+      updatePayload.full_name = parseNameFromSpeech(rawVal);
+    } else if (['phone', 'number'].includes(fieldKey)) {
+      updatePayload.phone_number = parsePhoneDigits(rawVal);
+    } else if (['email'].includes(fieldKey)) {
+      updatePayload.email = parseEmailFromSpeech(rawVal);
+    } else if (['address'].includes(fieldKey)) {
+      updatePayload.fulfillment_mode = 'Delivery';
+      updatePayload.service_type = 'Pick-up/Delivery';
+      updatePayload.delivery_address = parseAddressFromSpeech(rawVal);
+    } else if (['load', 'kilo', 'kilos', 'kilograms'].includes(fieldKey)) {
+      updatePayload.load_weight = parseLoadFromSpeech(rawVal, 'Regular');
+    } else if (['service'].includes(fieldKey)) {
+      updatePayload.service_type = parseServiceFromSpeech(rawVal);
+    } else if (['soap'].includes(fieldKey)) {
+      updatePayload.soap_qty = parseSingleQtyFromSpeech(normalizeNumbers(rawVal), ['soap', 'detergent']);
+    } else if (['fabcon'].includes(fieldKey)) {
+      updatePayload.fabcon_qty = parseSingleQtyFromSpeech(normalizeNumbers(rawVal), ['fabcon', 'fabric\\s+conditioner', 'conditioner']);
+    } else if (['bleach'].includes(fieldKey)) {
+      updatePayload.bleach_qty = parseSingleQtyFromSpeech(normalizeNumbers(rawVal), ['bleach', 'zonrox']);
+    } else if (['colorsafe'].includes(fieldKey)) {
+      updatePayload.color_safe_qty = parseSingleQtyFromSpeech(normalizeNumbers(rawVal), ['color\\s+safe', 'colorsafe']);
+    } else if (['plastic'].includes(fieldKey)) {
+      updatePayload.plastic_qty = parseSingleQtyFromSpeech(normalizeNumbers(rawVal), ['plastic', 'bag']);
+    } else if (['extradry'].includes(fieldKey)) {
+      updatePayload.extra_dry_qty = parseSingleQtyFromSpeech(normalizeNumbers(rawVal), ['extra\\s+dry', 'extradry', 'extra']);
+    }
+
+    fetch(`/edit-order-voice/${targetOrderId}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(updatePayload)
+    })
+    .then(r => {
+      if (r.status === 401) {
+        window.location.href = '/login';
+        return null;
+      }
+      return r.json();
+    })
+    .then(res => {
+      if (!res) return;
+      if (res.ok) {
+        speak(`Order ${targetOrderId} updated.`, () => window.location.reload());
+      } else {
+        speak(`Sorry, order ${targetOrderId} was not found.`);
+      }
+    });
+    return;
+  }
+
+  if (/\b(update|change|set|status|delete|remove|cancel)\b/.test(lower)) {
+    const formData = new FormData();
+    formData.append('raw_speech', rawSpeech);
+    fetch('/voice-input', { method: 'POST', body: formData })
+      .then(r => {
+        if (r.status === 401) {
+          window.location.href = '/login';
+          return null;
+        }
+        window.location.reload();
+      });
+    return;
+  }
+}
+
+function initHandsFreeSpeech() {
+  shouldListen = true;
+  if (!SpeechRecognition) {
+    statusMsg.innerText = 'SpeechRecognition is not supported in this browser. Use Google Chrome.';
+    micBadge.innerText = 'Mic Unavailable';
+    return;
+  }
+  recognition = new SpeechRecognition();
+  recognition.continuous = true;
+  recognition.interimResults = true;
+  recognition.lang = 'en-US';
+
+  recognition.onstart = () => {
+    recognitionRunning = true;
+    shouldListen = true;
+    micBadge.innerText = 'Hands-Free Mic Active';
+    syncMicStatusImmediate();
+  };
+
+  recognition.onresult = (event) => {
+    shouldListen = true;
+    if (isSpeaking) return;
+    let interimTranscript = "";
+    let finalTranscript = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      const piece = event.results[i][0].transcript;
+      if (event.results[i].isFinal) {
+        finalTranscript += piece + " ";
+      } else {
+        interimTranscript += piece;
+      }
+    }
+    if (interimTranscript.trim()) {
+      const cleanInterim = interimTranscript.trim();
+      transcriptText.value = cleanInterim;
+      if (guidedStep !== 'IDLE') {
+        scheduleFastStep(cleanInterim, false);
+      }
+    }
+    if (finalTranscript.trim()) {
+      const cleanFinal = finalTranscript.trim();
+      transcriptText.value = cleanFinal;
+      if (guidedStep !== 'IDLE') {
+        scheduleFastStep(cleanFinal, true);
+      } else {
+        handleDashboardVoiceCommand(cleanFinal);
+      }
+    }
+  };
+
+  recognition.onerror = (event) => {
+    recognitionRunning = false;
+    shouldListen = true;
+    if (event.error !== 'no-speech' && event.error !== 'aborted') {
+      statusMsg.innerText = 'Mic status: ' + event.error + ' (retrying...)';
+    }
+    if (!isSpeaking) {
+      setTimeout(() => ensureMicAlive(), 80);
+    }
+  };
+
+  recognition.onend = () => {
+    recognitionRunning = false;
+    shouldListen = true;
+    if (!isSpeaking) {
+      setTimeout(() => ensureMicAlive(), 40);
+    }
+  };
+
+  ensureMicAlive();
+
+  document.addEventListener('click', () => {
+    ensureMicAlive();
+  }, true);
+
+  setInterval(() => {
+    ensureMicAlive();
+  }, 1500);
+}
+
+function attachGuidedEnterHandlers() {
+  const stepInputs = {
+    'gNameInput': 'NAME',
+    'gPhoneInput': 'PHONE',
+    'gEmailInput': 'EMAIL',
+    'gFulfillmentInput': 'FULFILLMENT',
+    'gAddressInput': 'ADDRESS',
+    'gLoadTypeInput': 'LOAD_TYPE',
+    'gLoadInput': 'LOAD',
+    'gServiceInput': 'SERVICE',
+    'gSoapQtyInput': 'SOAP',
+    'gFabconQtyInput': 'FABCON',
+    'gBleachQtyInput': 'BLEACH',
+    'gColorSafeQtyInput': 'COLOR_SAFE',
+    'gPlasticQtyInput': 'PLASTIC',
+    'gExtraDryQtyInput': 'EXTRA_DRY'
+  };
+
+  Object.entries(stepInputs).forEach(([inputId, stepName]) => {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+
+      if (guidedStep === 'IDLE') return;
+
+      resetStepBuffer();
+      syncFromInputs();
+
+      guidedStep = stepName;
+
+      let val = (el.value || '').trim();
+      if (!val && (stepName === 'SOAP' || stepName === 'FABCON' || stepName === 'BLEACH' ||
+                   stepName === 'COLOR_SAFE' || stepName === 'PLASTIC' || stepName === 'EXTRA_DRY')) {
+        val = '0';
+      }
+      if (!val && (stepName === 'PHONE' || stepName === 'EMAIL')) {
+        val = 'skip';
+      }
+
+      if (val) {
+        lastProcessedKey = `${guidedStep}:${val.toLowerCase()}`;
+        finalizeGuidedStep(val);
+      }
+    });
+  });
+}
+window.addEventListener('DOMContentLoaded', () => {
+  syncServiceSelectOptions('Walk-in', '');
+  attachGuidedEnterHandlers();
+  initHandsFreeSpeech();
+});
+
+function openProfileModal() {
+  document.getElementById('profileModal').style.display = 'block';
+  ensureMicAlive();
+}
+function closeProfileModal() {
+  document.getElementById('profileModal').style.display = 'none';
+  ensureMicAlive();
+}
+function openStaffListModal() {
+  const m = document.getElementById('staffListModal');
+  if (m) m.style.display = 'block';
+  ensureMicAlive();
+}
+function closeStaffListModal() {
+  const m = document.getElementById('staffListModal');
+  if (m) m.style.display = 'none';
+  ensureMicAlive();
+}
+function toggleEditAddressField() {
+  const mode = normalizeFulfillmentKey(document.getElementById('editFulfillment').value);
+  const wrap = document.getElementById('editAddressWrap');
+  if (requiresDeliveryAddr(mode)) {
+    wrap.style.display = 'block';
+  } else {
+    wrap.style.display = 'none';
+    document.getElementById('editAddress').value = "";
+  }
+  ensureMicAlive();
+}
+function updateEditLoadHint() {
+  const lt = normalizeLoadTypeKey(document.getElementById('editLoadType').value);
+  const w = parseFloat(document.getElementById('editWeight').value);
+  const cnt = computeLoadCount(lt, (!isNaN(w) && w > 0) ? w : LOAD_CONFIGS[lt].defaultVal);
+  document.getElementById('editLoadHint').innerText = `${LOAD_CONFIGS[lt].hint} -> ${formatLoadDisplay(lt, (!isNaN(w) && w > 0) ? w : 0, cnt)}`;
+}
+function openEditModal(orderId, name, phone, email, fulfillmentMode, address, loadType, weight, soapQty, fabconQty, bleachQty, colorSafeQty, plasticQty, extraDryQty) {
+  const cleanMode = normalizeFulfillmentKey(fulfillmentMode || 'Walk-in');
+  document.getElementById('editForm').action = '/edit-order/' + orderId;
+  document.getElementById('editName').value = name;
+  document.getElementById('editPhone').value = phone;
+  document.getElementById('editEmail').value = email;
+  document.getElementById('editFulfillment').value = cleanMode;
+  document.getElementById('editAddress').value = requiresDeliveryAddr(cleanMode) ? (address || '') : '';
+  toggleEditAddressField();
+  document.getElementById('editLoadType').value = normalizeLoadTypeKey(loadType || 'Regular');
+  document.getElementById('editWeight').value = weight;
+  updateEditLoadHint();
+  document.getElementById('editSoapQty').value = sanitizeQty(soapQty);
+  document.getElementById('editFabconQty').value = sanitizeQty(fabconQty);
+  document.getElementById('editBleachQty').value = sanitizeQty(bleachQty);
+  document.getElementById('editColorSafeQty').value = sanitizeQty(colorSafeQty);
+  document.getElementById('editPlasticQty').value = sanitizeQty(plasticQty);
+  document.getElementById('editExtraDryQty').value = sanitizeQty(extraDryQty);
+  document.getElementById('editModal').style.display = 'block';
+  ensureMicAlive();
+}
+function closeEditModal() {
+  document.getElementById('editModal').style.display = 'none';
+  ensureMicAlive();
+}
+
+window.onclick = function(event) {
+  let profileModal = document.getElementById('profileModal');
+  let staffListModal = document.getElementById('staffListModal');
+  let modal = document.getElementById('editModal');
+  if (event.target == profileModal) {
+    profileModal.style.display = 'none';
+  }
+  if (staffListModal && event.target == staffListModal) {
+    staffListModal.style.display = 'none';
+  }
+  if (event.target == modal) {
+    modal.style.display = 'none';
+  }
+  ensureMicAlive();
+}
+</script>
+</body>
+</html>
