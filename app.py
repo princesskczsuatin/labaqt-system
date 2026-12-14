@@ -600,7 +600,7 @@ def send_real_email(
         msg.attach(MIMEText(body, "plain"))
         with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=15) as server:
            server.login(SMTP_EMAIL, SMTP_APP_PASSWORD)
-            server.send_message(msg)
+           server.send_message(msg)
         print(f"[EMAIL SENT] To: {customer_email}")
         return True
     except Exception as e:
